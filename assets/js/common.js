@@ -77,6 +77,11 @@ function withViewTransition(fn){
  * @param {Function} onFrame - gọi lại mỗi lần cuộn, để cập nhật hiệu ứng.
  */
 function initSmoothScroll(onFrame){
+  /* TẮT (12/2026): Lenis giữ một vòng requestAnimationFrame chạy suốt và
+     bắt mọi hiệu ứng theo cuộn phải tính lại trên từng khung "cuộn giả".
+     Cuộn gốc của trình duyệt chạy trên luồng riêng nên mượt hơn hẳn trên máy
+     yếu, lại khỏi nạp thêm một file từ CDN. Muốn bật lại thì xoá dòng return. */
+  return;
   if(reduceMotion) return;
   if(window.matchMedia('(hover:none), (pointer:coarse)').matches) return;
 
@@ -107,14 +112,17 @@ function initSmoothScroll(onFrame){
  * mạng nhanh thì qua nhanh, không bắt người xem ngồi đợi vô cớ.
  * Luôn có chốt chặn thời gian để không bao giờ giữ người xem lại quá lâu.
  */
-function initPreloader(maxWaitMs = 6000){
+function initPreloader(maxWaitMs = 1500){
   const root = document.documentElement;
   const box  = document.getElementById('preloader');
   if(!box || !root.classList.contains('preloading')) return;
 
   const numEl = document.getElementById('preNum');
   const barEl = document.getElementById('preBar');
-  const imgs  = Array.from(document.images);
+  /* Chỉ đếm ảnh tải ngay. Ảnh loading="lazy" (gallery Promoter nằm trong tab
+     đang ẩn) sẽ KHÔNG BAO GIỜ tải cho tới khi mở tab — đếm cả chúng là màn
+     chờ luôn kẹt tới hết chốt chặn thời gian, lần nào vào trang cũng vậy. */
+  const imgs  = Array.from(document.images).filter(img => img.loading !== 'lazy');
   const total = imgs.length + 1;          // +1 cho sự kiện load của cả trang
   let done = 0, shown = 0, finished = false;
 
@@ -183,16 +191,20 @@ function initCustomCursor(hoverSelector){
 
   // Máy bật "giảm chuyển động": vòng tròn bám tức thì, bỏ độ trễ đuổi theo.
   const ease = reduceMotion ? 1 : 0.18;
-  let rx=0, ry=0, mx=0, my=0;
+  let rx=0, ry=0, mx=0, my=0, looping=false;
+  // Vòng đuổi theo chỉ chạy khi vòng tròn còn cách chấm; bắt kịp rồi thì
+  // nghỉ hẳn — bản cũ chạy 60 lần/giây suốt thời gian trang mở dù chuột đứng yên.
+  function loop(){
+    rx += (mx - rx) * ease; ry += (my - ry) * ease;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+    if(Math.abs(mx - rx) + Math.abs(my - ry) > 0.3) requestAnimationFrame(loop);
+    else looping = false;
+  }
   window.addEventListener('mousemove', (e)=>{
     mx = e.clientX; my = e.clientY;
     dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
-  });
-  (function loop(){
-    rx += (mx - rx) * ease; ry += (my - ry) * ease;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(loop);
-  })();
+    if(!looping){ looping = true; requestAnimationFrame(loop); }
+  }, { passive:true });
   document.addEventListener('mouseover', (e)=>{
     if(e.target.closest(hoverSelector)) ring.classList.add('hover');
   });

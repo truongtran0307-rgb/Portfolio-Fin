@@ -13,6 +13,23 @@ Mọi thay đổi đi theo đúng bốn bước này, không được nhảy có
 Fiin đã đồng ý push ở lượt trước — mỗi lần push là một lần hỏi riêng.
 Commit trong máy thì được, nhưng đẩy lên GitHub thì phải xin phép.
 
+## Ba loại chat
+
+Fiin chia việc trên repo này ra ba đoạn chat riêng, mỗi đoạn chỉ làm đúng việc của mình — Claude không tự lấn sang việc của đoạn khác trừ khi Fiin yêu cầu thẳng trong đoạn đó:
+
+- **Chat "Thiết kế"** — nhận yêu cầu sửa giao diện, nội dung, hiệu ứng, ảnh...
+  Làm bản thử, kiểm tra, báo lại kết quả. Có commit trong máy nhưng KHÔNG
+  push lên GitHub — việc đó để dành cho chat "Push".
+- **Chat "Push"** — chỉ nhận lệnh đẩy code lên GitHub. Không nhận yêu cầu sửa
+  gì ở đây; nếu Fiin gõ "push" mà chưa có gì mới để đẩy thì báo lại là chưa
+  có thay đổi, không tự đi sửa code để có cái mà push.
+- **Chat "Hỏi đáp"** — các câu hỏi không phải sửa code/thiết kế (Analytics,
+  SEO, GitHub Pages hoạt động sao...). Chỉ trả lời, không đụng file trong repo.
+
+Mỗi đoạn chat là một phiên độc lập, không tự động thấy lịch sử của đoạn kia —
+nhưng vì Claude luôn đọc file này trước khi làm việc trong thư mục repo, mở
+đoạn chat mới nào cũng nắm được đúng quy tắc ở trên.
+
 ## Thông tin repo
 
 - GitHub: `truongtran0307-rgb/Portfolio-Fin`, nhánh `main`

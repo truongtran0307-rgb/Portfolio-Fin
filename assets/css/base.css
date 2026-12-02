@@ -103,7 +103,9 @@ html[data-theme="light"] .sw-ico{ background:linear-gradient(90deg, transparent 
   position:fixed; inset:-8%; z-index:78; pointer-events:none;
   opacity:var(--grain-opacity); mix-blend-mode:var(--grain-blend);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grainShift 700ms steps(3) infinite;
+  /* Đứng yên (12/2026). Lớp phủ toàn màn hình có hoà trộn mà còn nhảy 4 lần/
+     giây thì trình duyệt phải ghép lại cả trang theo nhịp đó. Đứng yên vẫn
+     giữ được chất hạt phim, mắt gần như không thấy khác. */
 }
 @keyframes grainShift{
   0%{ transform:translate(0,0); } 33%{ transform:translate(-3%,2%); } 66%{ transform:translate(2%,-3%); } 100%{ transform:translate(0,0); }
@@ -189,13 +191,11 @@ html:not(.cc) .cursor-ring, html:not(.cc) .cursor-dot{ display:none; }
 .kin .ch{
   display:inline-block; opacity:0;
   transform:translateY(.42em) rotate(3deg);
-  filter:blur(9px);
   animation:chIn .85s cubic-bezier(.16,.9,.24,1) forwards;
   animation-delay:calc(var(--i) * 26ms + var(--base, 0ms));
 }
 @keyframes chIn{
-  60%{ filter:blur(0); }
-  to{ opacity:1; transform:translateY(0) rotate(0); filter:blur(0); }
+  to{ opacity:1; transform:translateY(0) rotate(0); }
 }
 @media (prefers-reduced-motion: reduce){
   .kin .ch{ animation:none; opacity:1; transform:none; filter:none; }

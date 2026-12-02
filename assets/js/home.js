@@ -158,7 +158,8 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
 // ---- text scramble decode-in cho tên ở hero ----
 // Tên ở hero: chạy ngay khi tải trang (không lặp lại liên tục như bản cũ).
 // Tiêu đề hero: hiệu ứng GIẢI MÃ, lặp lại mỗi 3 giây.
-decodeText(document.querySelector('.hero-panel h1'), 900, 3000);
+// Chỉ chạy 1 lần lúc tải — bản cũ lặp mỗi 3 giây, mỗi lần ghi lại chữ ~20 lượt.
+decodeText(document.querySelector('.hero-panel h1'), 900, 0);
 // Tiêu đề phần Contact: chạy khi cuộn tới.
 kineticOnView('.contact-inner h2', 60);
 
@@ -341,4 +342,6 @@ function initTracking(){
   });
   startDraw();
 }
-initTracking();
+/* TẮT (12/2026): lớp ô vuông "tracking" vẽ trên canvas mỗi khung hình là
+   phần nặng nhất trang. Giữ lại hàm để bật lại khi cần: gọi initTracking(). */
+// initTracking();
