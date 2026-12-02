@@ -35,8 +35,9 @@ nhưng vì Claude luôn đọc file này trước khi làm việc trong thư m�
 - GitHub: `truongtran0307-rgb/Portfolio-Fin`, nhánh `main`
 - Trang chạy tại: https://truongtran0307-rgb.github.io/Portfolio-Fin/
 - Thư mục làm việc: `Study/Portfolio-Web/` (bản dựng ở `outputs/v6/` rồi copy sang)
-- Push bằng Personal Access Token nhét tạm vào remote URL, **gỡ ra ngay sau khi
-  push xong** để token không nằm lại trong `.git/config`.
+- Từ 12/2026 môi trường của Claude chặn `git push`. Cách push: commit trong máy
+  như thường, rồi mở **GitHub Desktop** trên máy Fiin (repo Portfolio-Web đã
+  được thêm vào app) và bấm **Push origin**.
 
 ## Cấu trúc
 

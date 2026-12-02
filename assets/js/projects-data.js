@@ -49,7 +49,7 @@ const PROJECTS = [
     role_vi:"Phát triển hình ảnh & Chuyển động",
     desc_vi:"<p>Một trong các bài hoạt hình của tôi — dựng trên bảng màu <b>đỏ &amp; xanh</b> siết chặt, viền sáng neon và bóng dáng nhân vật dứt khoát.</p><p>Mô-típ con mắt siêu thực, những bàn tay vươn ra, hành lang xoắn ốc và hình học cầu thang giữ mạch căng thẳng xuyên suốt. Có kèm turntable nhân vật và trọn phim ngắn.</p>",
     gallery:[
-      "assets/gallery/animation/showreel.mp4",
+      "assets/gallery/animation/showreel-v4.mp4",
       "assets/gallery/animation/img1.jpg","assets/gallery/animation/img2.jpg","assets/gallery/animation/img3.jpg",
       "assets/gallery/animation/img4.jpg","assets/gallery/animation/img5.jpg","assets/gallery/animation/img6.jpg",
       "assets/gallery/animation/img7.jpg","assets/gallery/animation/img8.jpg","assets/gallery/animation/img9.jpg",
