@@ -59,7 +59,7 @@
   }catch(e){}
 </script>
 
-<script>document.documentElement.classList.add('preloading');</script>
+<!-- Màn chờ đã bỏ (12/2026): vào là thấy trang ngay. Muốn bật lại: gắn class 'preloading' cho <html> tại đây. -->
 
 <!-- Rê chuột vào link dự án -> trình duyệt âm thầm dựng sẵn trang đó.
      Bấm vào là hiện ra tức thì. Trình duyệt không hỗ trợ thì bỏ qua. -->
@@ -84,22 +84,7 @@
   </div>
 </div>
 
-<!-- Bộ lọc tách kênh màu, dùng cho hiệu ứng lệch màu khi rê chuột vào thẻ dự án.
-     Cùng nguyên lý với shader WebGL nhưng không phải nạp thư viện nào. -->
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <filter id="chR" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
-  </filter>
-  <filter id="chC" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-  </filter>
-</svg>
-
 <div class="progress" id="progress"></div>
-<canvas id="trackCanvas"></canvas>
-<div class="grain"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="cursor-dot" id="cursorDot"></div>
 
 <div class="reg">
   <div class="mark tl"><svg viewBox="0 0 26 26"><path d="M2 2 L2 12 M2 2 L12 2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="2" cy="2" r="1.6" fill="currentColor"/></svg></div>
@@ -443,12 +428,6 @@
     <div class="tile" data-slug="${p.slug}">
       <div class="tile-img">
         <img class="tile-base" src="assets/img/tiles/${p.slug}.jpg" alt="${tf(p,'title')}">
-        <!-- Hai bản sao cùng file ảnh (trình duyệt dùng lại bản đã tải, không
-             tốn thêm lượt tải). Khi rê chuột, mỗi bản chỉ giữ một dải màu rồi
-             lệch đi vài pixel -> viền màu như tín hiệu video bị nhiễu. -->
-        <img class="tile-ghost g-r" src="assets/img/tiles/${p.slug}.jpg" alt="" aria-hidden="true">
-        <img class="tile-ghost g-c" src="assets/img/tiles/${p.slug}.jpg" alt="" aria-hidden="true">
-        <i class="tile-scan" aria-hidden="true"></i>
         <div class="tile-tick tl"></div><div class="tile-tick br"></div>
         <div class="tile-num mono">${p.reel} · ${p.year}</div>
       </div>

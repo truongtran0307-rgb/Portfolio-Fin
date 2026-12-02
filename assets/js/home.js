@@ -158,13 +158,10 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
 // ---- text scramble decode-in cho tên ở hero ----
 // Tên ở hero: chạy ngay khi tải trang (không lặp lại liên tục như bản cũ).
 // Tiêu đề hero: hiệu ứng GIẢI MÃ, lặp lại mỗi 3 giây.
-// Chỉ chạy 1 lần lúc tải — bản cũ lặp mỗi 3 giây, mỗi lần ghi lại chữ ~20 lượt.
-decodeText(document.querySelector('.hero-panel h1'), 900, 0);
-// Tiêu đề phần Contact: chạy khi cuộn tới.
-kineticOnView('.contact-inner h2', 60);
+// Đã bỏ hiệu ứng giải mã chữ ở hero và chữ bay từng ký tự ở Contact (12/2026)
+// — tiêu đề hiện thẳng, đọc được ngay. Hàm decodeText/kineticOnView vẫn còn trong common.js.
 
-// ---- custom cursor ----
-initCustomCursor('a, .tile, button, .bracket');
+// Con trỏ tuỳ chỉnh đã bỏ (12/2026) — dùng con trỏ hệ thống.
 
 /* ---- bấm bất kỳ đâu trên thẻ -> sang trang chi tiết dự án ----
    Uỷ quyền cho document thay vì gắn lên từng thẻ: đổi ngôn ngữ sẽ dựng lại

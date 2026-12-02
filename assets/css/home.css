@@ -53,7 +53,7 @@
 .topbar .mono{ font-size:11px; letter-spacing:.06em; color:var(--muted); }
 .topbar .brand{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:14px; letter-spacing:.02em; }
 .rec{ display:flex; align-items:center; gap:8px; }
-.rec-dot{ width:6px; height:6px; border-radius:50%; background:var(--acid); animation:blink 1.5s steps(2,jump-none) infinite; }
+.rec-dot{ width:6px; height:6px; border-radius:50%; background:var(--acid); }   /* chấm REC đứng yên, không nhấp nháy */
 @keyframes blink{ 50%{ opacity:.15; } }
 
 /* ============ HERO ============ */
@@ -75,8 +75,7 @@
 .hero-panel::after{
   content:""; position:absolute; inset:-40%; pointer-events:none;
   background:linear-gradient(105deg, transparent 42%, var(--sheen) 50%, transparent 58%);
-  /* Quét 1 lần lúc vào trang thay vì lặp mãi mỗi 7 giây. */
-  animation:heroSheen 2.4s ease-in-out .6s 1 both;
+  display:none;   /* vệt sáng quét qua hero — đã bỏ (12/2026) */
 }
 @keyframes heroSheen{
   0%, 65%{ transform:translateX(-70%); }
@@ -422,7 +421,7 @@
 .qr-wrap{ position:relative; display:inline-flex; }
 .qr-wrap::before{
   content:""; position:absolute; inset:-6px; border:1px solid var(--paper); opacity:0;
-  animation:qrPulse 2.8s cubic-bezier(.16,.8,.24,1) infinite;
+  display:none;   /* vòng toả quanh mã QR — đã bỏ */
 }
 @keyframes qrPulse{
   0%{ transform:scale(.92); opacity:.55; }

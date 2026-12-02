@@ -140,9 +140,7 @@ function render(i){
 render(idx);
 
 initProgressBar();
-initCustomCursor('a, button, .g-item, .strip-tile');
 initSwitches();       // công tắc sáng/tối + ngôn ngữ
-initSmoothScroll();   // cuộn quán tính; tự bỏ qua trên điện thoại / máy giảm chuyển động
 
 // Đổi ngôn ngữ -> dựng lại nội dung dự án đang mở
 document.addEventListener('langchange', () => renderInner(idx));

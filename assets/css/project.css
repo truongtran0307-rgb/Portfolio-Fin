@@ -86,7 +86,7 @@
   background:linear-gradient(90deg, transparent, var(--off), transparent);
   opacity:0; pointer-events:none; transition:opacity .3s ease;
 }
-.g-item:hover::before{ opacity:.5; animation:scan 1.1s linear infinite; }
+.g-item:hover::before{ opacity:0; }   /* vệt quét khi rê chuột — đã bỏ (12/2026) */
 @keyframes scan{ from{ top:-8%; } to{ top:106%; } }
 .g-cap{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.05em; color:var(--muted); padding:8px 2px 0; display:flex; justify-content:space-between; }
 
